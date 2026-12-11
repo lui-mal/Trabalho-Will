@@ -1,6 +1,4 @@
 # Botei import para o teste individual de cada exercício 
-# Continue funcionando, depois que removi as funções iguais 
-# que fizemos individualmente.
 from classificar_imc import classificar_imc
 def calcular_imc_medio(lista_imcs):
     if len(lista_imcs) == 0:
@@ -35,7 +33,6 @@ def contar_classificacoes(lista_imcs):
 
     return abaixo, normal, sobrepeso, obesidade
 
-# Vou usar outra variável dessa função que já inclui a formatação bonitinha no main
 # Mas essa já dá uma resposta mais próxima da original no exercício
 def relatorio_diario_clinica(nome_unidade, lista_imcs):
     media = calcular_imc_medio(lista_imcs)
@@ -59,6 +56,8 @@ def relatorio_diario_clinica(nome_unidade, lista_imcs):
         print(f"  Obesidade         : {obesidade}")
 
     print("╚══════════════════════════════════╝")
+# Removi os testes abaixo, se não ao rodar o código em "main",
+# se não os prints externos ocorrem ao importar os arquivos em main. 
 
 # imcs_manha = [22.9, 32.9, 19.5, 27.3, 24.0, 35.1, 21.0]
 

@@ -1,6 +1,5 @@
 from calcular_imc import calcular_imc
 from classificar_imc import classificar_imc
-
 def emitir_ficha(nome: str, idade: int, peso: float, altura: float) -> None: #Receber: nome , idade , peso e altura
     #Chamar calcular_imc() para obter o IMC
     imc = calcular_imc(peso, altura)

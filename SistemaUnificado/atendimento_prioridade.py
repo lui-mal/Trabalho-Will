@@ -1,7 +1,3 @@
-# Vou remover todos os prints daqui para o main:
-# Assim deixam de ser os exercícios e vira o sistema desejado.
-# E vou remover todas as minhas versões iniciais das funções
-# Agora o sistema usa apenas as funções que cada um de nós fizemos.
 from classificar_imc import classificar_imc
 from calcular_imc import calcular_imc
 

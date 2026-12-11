@@ -7,7 +7,7 @@ from atendimento_prioridade import verificar_pressao
 from atendimento_prioridade import definir_prioridade
 from relatorio import calcular_imc_medio
 from relatorio import contar_classificacoes
-EMOJIS_LARGOS = "✅❌🚨🏥⚠️" #Está dando errado quando o print tem ⚠️, a borda sai.
+EMOJIS_LARGOS = "✅❌🚨🏥⚠️" # Pode dar errado quando o print tem ⚠️, tamanho desse emoji varia.
 LARGURA_COLUNAS = (11 , 45)
 
 def linha(rotulo: str, valor: str) -> str: 
@@ -27,12 +27,10 @@ def largura_visual(texto: str) -> int:
             extras -= 3  # meu console desenha o ⚠️ sem ocupar espaço
     return len(texto) + extras
 
-def fechar(texto: str) -> str: # Faz a borda ficar bonitinha com o texto dentro, independente dos emojis.
+def fechar(texto: str) -> str: # Faz a borda ficar bonitinha com o texto dentro.
     return "║ " + texto + " " * (61 - largura_visual(texto)) + "║"
 
-# Vou mover as funções com print para cá, acabar com os loops de importação
-# Então também vou remover todas as formatações do que tinha feito antes.
-# Para ver com formatação é aqui, no main :)
+# Vou mover as funções com print para cá
 
 def emitir_ficha(nome: str, idade: int, peso: float, altura: float) -> None:
     # Chama calcular_imc() e classificar_imc(); só imprime, não retorna nada
@@ -70,7 +68,7 @@ def emitir_ficha_completa(nome: str, idade: int, peso: float, altura: float, sis
     print(fechar(f"{'PRIORIDADE':<13}: {prioridade}"))
     print("╚" + "═" * 62 + "╝")
 
-def relatorio_diario_clinica(nome_unidade, lista_imcs):
+def relatorio_diario_clinica(nome_unidade, lista_imcs) -> None:
     
     media = calcular_imc_medio(lista_imcs)
     abaixo,normal,sobrepeso,obesidade = contar_classificacoes(lista_imcs)
