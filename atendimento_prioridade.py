@@ -1,79 +1,9 @@
-# Eu criei essa constante por uma razão puramente estética: 
-# Quero fechar a caixa ao dar print com espaçamento correto, 
-# e os emojis tem o tamanho de dois caracteres, mesmo contando como um caracter
-# Achei mais fácil listar eles do que usar regex, unicodedata, ou ficar contando " " em cada print.
-EMOJIS_LARGOS = "✅❌🚨🏥"
-LARGURA_COLUNAS = (11 , 38)
-def linha(rotulo: str, valor: str) -> str: #Faz a linha ficar bonitinha (considera duas colunas, atributo e valor)
-    esq, dir = LARGURA_COLUNAS
-    espacos = " " * (dir - largura_visual(valor))
-    return f"║ {rotulo:<{esq}}: {valor}{espacos}║"
-
-def largura_visual(texto: str) -> int: #Faz o cálculo compensatório de largura graças aos emojis dentro do texto
-    extras = 0
-    for c in texto:
-        if c in EMOJIS_LARGOS:
-            extras += 1
-    return len(texto) + extras
-
-def fechar(texto: str) -> str: # Faz a borda ficar bonitinha com o texto dentro, independente dos emojis.
-    return "║ " + texto + " " * (61 - largura_visual(texto)) + "║"
-
-# Daqui para baixo é que é o resultado dos exercícios, a parte de cima é puramente questões estéticas.
-
-def calcular_imc(peso_kg: float, altura_m: float) -> float:
-    # Se peso_kg ou altura_m <= 0, retornar -1.0 indicando entrada inválida
-    # Um obs é que isso também evita o erro de algo dividido por zero.
-    imc = 0.0
-    if (peso_kg > 0 and altura_m > 0):
-        imc = peso_kg / (altura_m ** 2)
-    else:
-        imc = -1.0
-    return round(imc, 1)
-
-def classificar_imc(imc: float, verificar_risco: bool = True) -> tuple[str, str]:
-    classif = ""
-    risco = ""
-    # Considerando que -1.0 é inválido, o 0 não ocorreria pois torna-se -1.0 na outra função.
-    if imc <= 0: # Mas também considerando que o seguro morreu de velho, não custa nada checar.
-        classif = f"Imc com Erro: {imc}"
-    elif imc < 18.5:
-        classif = "Abaixo do peso"
-    elif imc < 25:
-        classif = "Peso normal ✅"
-    elif imc < 30: 
-        classif = "Sobrepeso ⚠️"
-    else: 
-        classif = "Obesidade ❌"
-        if (verificar_risco): 
-            risco = "Risco cardiovascular elevado 🚨" 
-    return classif, risco
-
-def emitir_ficha(nome: str, idade: int, peso: float, altura: float) -> None: #Receber: nome , idade , peso e altura
-    #Chamar calcular_imc() para obter o IMC
-    imc = calcular_imc(peso, altura)
-    #Chamar classificar_imc() para obter a classificação e o alerta
-    classif, alerta = classificar_imc(imc)
-    # Se houver alerta, ele deve aparecer ao lado da classificação; 
-    # Se não houver, a linha deve mostrar apenas a classificação=
-    # Não precisa retornar nada — apenas imprimir
-    print("╔" + "═" * 62 + "╗")
-    print(fechar("🏥 CLÍNICA VIDA+ — TRIAGEM"))
-    print("╠" + "═" * 62 + "╣")
-    print(fechar(f"{'Paciente':<13}: {nome}"))
-    print(fechar(f"{'Idade':<13}: {idade} anos"))
-    print(fechar(f"{'Peso/Alt':<13}: {peso}kg / {altura}m"))
-    print(fechar(f"{'Imc':<13}: {imc}"))
-    print(fechar(f"{'Classificação':<13}: {classif}{(' '+alerta) if alerta != '' else ''}"))
-    print("╚" + "═" * 62 + "╝")
-
-def calcular_imc_medio(lista_imcs: list) -> float:
-    # Recebe uma lista de valores de IMC e retorna a média geral, arredondada para 1 casa
-    # Retorna 0.0 se a lista for vazia
-    media_geral = 0.0
-    if len(lista_imcs) != 0:
-        media_geral = round(sum(lista_imcs) / len(lista_imcs), 1)
-    return media_geral
+# Vou remover todos os prints daqui para o main:
+# Assim deixam de ser os exercícios e vira o sistema desejado.
+# E vou remover todas as minhas versões iniciais das funções
+# Agora o sistema usa apenas as funções que cada um de nós fizemos.
+from classificar_imc import classificar_imc
+from calcular_imc import calcular_imc
 
 def contar_classificacoes(lista_imcs: list) -> tuple[int, int, int, int]:
     # Retorna uma tupla (abaixo, normal, sobrepeso, obesidade) contando quantos pacientes há em cada faixa
@@ -82,25 +12,6 @@ def contar_classificacoes(lista_imcs: list) -> tuple[int, int, int, int]:
     for imc in lista_imcs:
         conta_classif[dic_classif[classificar_imc(imc, False)[0]]] += 1
     return tuple(conta_classif)
-
-def relatorio_diario_clinica(turno: str, lista_imcs: list) -> None:
-    print("╔" + "═" * 62 + "╗")
-    print(fechar(f"RELATÓRIO — TURNO: {turno.upper().strip()}"))
-    print("╠" + "═" * 62 + "╣")
-    if len(lista_imcs) > 0:
-        pacientes_triados = len(lista_imcs)
-        imc_medio = calcular_imc_medio(lista_imcs)
-        conta_classif = contar_classificacoes(lista_imcs)
-        print(fechar(f"{'Pacientes triados':<17} : {pacientes_triados}"))
-        print(fechar(f"{'IMC médio':<17} : {imc_medio}"))
-        print("╠" + "═" * 62 + "╣")
-        print(fechar(f"{'Abaixo do peso':<17} : {conta_classif[0]}"))
-        print(fechar(f"{'Peso normal':<17} : {conta_classif[1]}"))
-        print(fechar(f"{'Sobrepeso':<17} : {conta_classif[2]}"))
-        print(fechar(f"{'Obesidade':<17} : {conta_classif[3]}"))
-    else:
-        print(fechar("Nenhum paciente triado ainda."))
-    print("╚" + "═" * 62 + "╝")
 
 def verificar_pressao(sistolica: float, diastolica: float) -> str:
     # Retorna a classificação da pressão conforme a tabela
@@ -116,7 +27,6 @@ def verificar_pressao(sistolica: float, diastolica: float) -> str:
     return classif_pressao
 
 def definir_prioridade(classif_imc: str, classif_pressao: str) -> str:
-
     # Retorna "URGENTE " se houver crise hipertensiva; 
     if classif_pressao == "Crise Hipertensiva 🚨":
         prioridade = "URGENTE 🚨"
@@ -134,14 +44,14 @@ def emitir_ficha_completa(nome: str, idade: int, peso: float, altura: float, sis
     classif_pressao = verificar_pressao(sistolica, diastolica)
     prioridade = definir_prioridade(classif_imc, classif_pressao)
     print("╔" + "═" * 62 + "╗")
-    print(fechar("🏥 CLÍNICA VIDA+ — FICHA COMPLETA"))
+    print("║            🏥 CLÍNICA VIDA+ — FICHA COMPLETA                 ║")
     print("╠" + "═" * 62 + "╣")
-    print(fechar(f"{'Paciente':<13}: {nome}"))
-    print(fechar(f"{'Idade':<13}: {idade} anos"))
-    print(fechar(f"{'IMC':<13}: {imc} — {classif_imc}"))
+    print(f"║ {'Paciente':<13}: {nome:<45} ║")
+    print(f"║ {'Idade':<13}: {(str(idade) +' anos'):<45} ║")
+    print(f"║ {'IMC':<13}: {(str(imc)+' — ' + str(classif_imc)):<45} ║")
     if alerta != "":
-        print(fechar(f"{'Alerta IMC':<13}: {alerta}"))
-    print(fechar(f"{'Pressão':<13}: {sistolica}/{diastolica} mmHg — {classif_pressao}"))
+        print(f"║ {'Alerta IMC':<13}: {alerta:<45} ║")
+    print(f"║ {'Pressão':<13}: {(str(sistolica)+'/'+str(diastolica)+' mmHg — '+str(classif_pressao)):<45} ║")
     print("╠" + "═" * 62 + "╣")
-    print(fechar(f"{'PRIORIDADE':<13}: {prioridade}"))
+    print(f"║ {'PRIORIDADE':<13}: {prioridade:<45} ║")
     print("╚" + "═" * 62 + "╝")

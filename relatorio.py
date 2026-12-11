@@ -1,43 +1,7 @@
-
-def calcular_imc(peso_kg:float, altura_m:float) -> float:
-    if peso_kg <= 0 or altura_m <= 0 :
-        return -1.0 
-
-    imc = peso_kg / altura_m ** 2 
-    return round(imc, 1)
-
-
-def classificar_imc(imc,verificar_risco=True):
-    if imc < 18.5 : 
-       classificacao = "Abaixo do peso"
-    elif imc <= 24.9 :
-       classificacao = "Peso normal"
-    elif imc <= 29.9 : 
-       classificacao = "Sobrepeso"
-    else : 
-       classificacao = "Obesidade"
-
-    alerta = ""
-
-    if verificar_risco == True and imc >= 30:
-        alerta = "Risco cardiovascular elevado"
-
-    return classificacao, alerta
-
-
-def emitir_ficha(nome:str, idade:int, peso:float, altura:float):
-
-    imc = calcular_imc(peso, altura)
-
-    classificacao, alerta = classificar_imc(imc)
-
-emitir_ficha("Maria Souza", 34, 70, 1.75)
-
-print()
-
-emitir_ficha("João Pedro", 45, 95, 1.70)
-
-
+# Botei import para o teste individual de cada exercício 
+# Continue funcionando, depois que removi as funções iguais 
+# que fizemos individualmente.
+from classificar_imc import classificar_imc
 def calcular_imc_medio(lista_imcs):
     if len(lista_imcs) == 0:
         return 0.0
@@ -60,22 +24,23 @@ def contar_classificacoes(lista_imcs):
         if classificacao == "Abaixo do peso":
             abaixo = abaixo + 1
 
-        elif classificacao == "Peso normal":
+        elif classificacao == "Peso normal ✅":
             normal = normal + 1
 
-        elif classificacao == "Sobrepeso":
+        elif classificacao == "Sobrepeso ⚠️":
             sobrepeso = sobrepeso + 1
 
-        elif classificacao == "Obesidade":
+        elif classificacao == "Obesidade ❌":
             obesidade = obesidade + 1
 
     return abaixo, normal, sobrepeso, obesidade
 
+# Vou usar outra variável dessa função que já inclui a formatação bonitinha no main
+# Mas essa já dá uma resposta mais próxima da original no exercício
 def relatorio_diario_clinica(nome_unidade, lista_imcs):
     media = calcular_imc_medio(lista_imcs)
 
     abaixo,normal,sobrepeso,obesidade = contar_classificacoes(lista_imcs)
-
 
     print("╔══════════════════════════════════╗")
     print(f"║     RELATÓRIO - TURNO: {nome_unidade}")
@@ -95,10 +60,10 @@ def relatorio_diario_clinica(nome_unidade, lista_imcs):
 
     print("╚══════════════════════════════════╝")
 
-imcs_manha = [22.9, 32.9, 19.5, 27.3, 24.0, 35.1, 21.0]
+# imcs_manha = [22.9, 32.9, 19.5, 27.3, 24.0, 35.1, 21.0]
 
-relatorio_diario_clinica("Manhã", imcs_manha)
+# relatorio_diario_clinica("Manhã", imcs_manha)
 
-print()
+# print()
 
-relatorio_diario_clinica("Tarde", [])
+# relatorio_diario_clinica("Tarde", [])
